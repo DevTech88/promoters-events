@@ -5,6 +5,8 @@ require "securerandom"
 class Event < ApplicationRecord
   belongs_to :promoter
 
+  has_one :quote, dependent: :destroy
+
   before_create :generate_token
 
   private
