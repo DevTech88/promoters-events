@@ -7,6 +7,8 @@ class Event < ApplicationRecord
 
   has_one :quote, dependent: :destroy
 
+  validates :start_date, :end_date, :name, :attendance_estimate, presence: true
+
   before_create :generate_token
 
   def create_quote!
@@ -17,5 +19,11 @@ class Event < ApplicationRecord
 
   def generate_token
     self.token = SecureRandom.hex(4) if token.blank?
+  end
+
+  def valid_date_range
+    return if end_date.blank? || start_date.blank?
+
+    errors.add(:end_date, "must be after the start date") if end_date < start_date
   end
 end
