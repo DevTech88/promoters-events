@@ -54,6 +54,8 @@ group :development, :test do
 
   # Use RSpec for tests [https://rspec.info/]
   gem "rspec-rails", "~> 6.0.0"
+  # Use FactoryBot for test fixtures [https://github.com/thoughtbot/factory_bot_rails]
+  gem "factory_bot_rails"
 end
 
 group :development do
