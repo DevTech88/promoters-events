@@ -1,5 +1,6 @@
-<%= link_to "Create New Event", new_event_path %>
-<table>
+<%= link_to "Create New Event", new_promoter_event_path(@promoter) %>
+<br>
+<table class="table *:table-striped">
   <thead>
     <tr>
       <th>ID</th>
@@ -12,7 +13,7 @@
       <tr>
         <td><%= event.id %></td>
         <td><%= event.name %></td>
-        <td><%= event.quote&.content %></td>
+        <td><%= event.quote.price %></td>
       </tr>
     <% end %>
   </tbody>

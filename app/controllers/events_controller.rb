@@ -1,9 +1,10 @@
 class EventsController < ApplicationController
   before_action :set_event, only: %i[ show edit update destroy ]
+  before_action :set_promoter, only: %i[ index new create ]
 
   # GET /events or /events.json
   def index
-    @events = Event.all
+    @events = @promoter.events
   end
 
   # GET /events/1 or /events/1.json
@@ -12,7 +13,7 @@ class EventsController < ApplicationController
 
   # GET /events/new
   def new
-    @event = Event.new
+    @event = @promoter.events.new
   end
 
   # GET /events/1/edit
@@ -26,7 +27,7 @@ class EventsController < ApplicationController
     respond_to do |format|
       if @event.save
         @event.create_quote!
-        format.html { redirect_to @event, notice: "Event was successfully created." }
+        format.html { redirect_to promoter_events_path(@promoter), notice: "Event was successfully created." }
         format.json { render :show, status: :created, location: @event }
       else
         format.html { render :new, status: :unprocessable_entity }
@@ -62,6 +63,10 @@ class EventsController < ApplicationController
     # Use callbacks to share common setup or constraints between actions.
     def set_event
       @event = Event.find(params.expect(:id))
+    end
+
+    def set_promoter
+      @promoter = Promoter.find(params.expect(:promoter_id))
     end
 
     # Only allow a list of trusted parameters through.
