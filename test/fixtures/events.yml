@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  start_date: 2025-10-11
+  end_date: 2025-10-11
+  attendance_estimate: 1
+  promoter: one
+
+two:
+  name: MyString
+  start_date: 2025-10-11
+  end_date: 2025-10-11
+  attendance_estimate: 1
+  promoter: two

@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @promoter %>
+
+<div>
+  <%= link_to "Edit this promoter", edit_promoter_path(@promoter) %> |
+  <%= link_to "Back to promoters", promoters_path %>
+
+  <%= button_to "Destroy this promoter", @promoter, method: :delete %>
+</div>
