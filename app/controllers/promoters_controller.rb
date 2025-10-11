@@ -8,6 +8,7 @@ class PromotersController < ApplicationController
 
   # GET /promoters/1 or /promoters/1.json
   def show
+    render :show, locals: { events: @promoter.events.includes(:quote) }
   end
 
   # GET /promoters/new

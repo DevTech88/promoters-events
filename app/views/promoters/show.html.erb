@@ -1,6 +1,9 @@
 <p style="color: green"><%= notice %></p>
 
 <%= render @promoter %>
+<hr>
+<p> List of Events for this promoter: </p>
+<%= render('promoters/partials/events_table', events: events) %>
 
 <div>
   <%= link_to "Edit this promoter", edit_promoter_path(@promoter) %> |
