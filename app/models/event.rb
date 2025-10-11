@@ -9,6 +9,10 @@ class Event < ApplicationRecord
 
   before_create :generate_token
 
+  def create_quote!
+    Quote.create!(event: self, price: Quote.base_price(attendance_estimate))
+  end
+
   private
 
   def generate_token

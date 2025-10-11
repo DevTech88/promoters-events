@@ -33,7 +33,7 @@
 
   <div>
     <%= form.label :promoter_id, style: "display: block" %>
-    <%= form.text_field :promoter_id %>
+    <%= form.select :promoter_id, Promoter.all.collect { |p| [p.name, p.id] }, { include_blank: true } %>
   </div>
 
   <div>
