@@ -56,6 +56,8 @@ group :development, :test do
   gem "rspec-rails", "~> 6.0.0"
   # Use FactoryBot for test fixtures [https://github.com/thoughtbot/factory_bot_rails]
   gem "factory_bot_rails"
+  # Use Shoulda Matchers for concise model tests [https://github.com/shoulda/shoulda-matchers]
+  gem "shoulda-matchers", require: false
 end
 
 group :development do
