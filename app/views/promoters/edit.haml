@@ -1,0 +1,12 @@
+- content_for :title, "Edit Promoter"
+
+%h1
+  %strong Edit Promoter
+
+= render("promoters/partials/form", promoter: @promoter)
+
+%br/
+
+%div
+  = link_to "Show this promoter", @promoter
+  = link_to "Back to promoters", promoters_path

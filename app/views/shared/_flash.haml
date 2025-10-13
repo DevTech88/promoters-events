@@ -1,0 +1,16 @@
+- flash.each do |type, message|
+  - next if message.blank?
+
+  .rounded-lg.px-4.py-3.mb-4.flex.items-start.justify-between{ class: flash_css_class(type) }
+    %div.flex.items-center.gap-2
+      - if type.to_sym == :notice
+        %svg{ xmlns: "http://www.w3.org/2000/svg", fill: "none", viewBox: "0 0 24 24", stroke_width: "2", stroke: "currentColor", class: "w-5 h-5 text-green-600" }
+          %path{ stroke_linecap: "round", stroke_linejoin: "round", d: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" }
+      - elsif type.to_sym == :alert
+        %svg{ xmlns: "http://www.w3.org/2000/svg", fill: "none", viewBox: "0 0 24 24", stroke_width: "2", stroke: "currentColor", class: "w-5 h-5 text-red-600" }
+          %path{ stroke_linecap: "round", stroke_linejoin: "round", d: "M12 9v2m0 4h.01M21 12A9 9 0 113 12a9 9 0 0118 0z" }
+
+      %span.font-medium= message
+
+    %button.text-sm.font-medium.text-gray-500.hover:text-gray-700.transition{ data: { action: "click->flash#dismiss" } }
+      ✕

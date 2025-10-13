@@ -34,7 +34,7 @@ class PromotersController < ApplicationController
   # PATCH/PUT /promoters/1 or /promoters/1.json
   def update
     if @promoter.update(promoter_params)
-      redirect_to @promoter, notice: "Promoter was successfully updated.", status: :see_other
+      redirect_to promoters_path, notice: "Promoter was successfully updated.", status: :see_other
     else
       render :edit, status: :unprocessable_entity
     end
