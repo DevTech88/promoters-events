@@ -18,7 +18,7 @@ class EventsController < ApplicationController
 
   # GET /events/1/edit
   def edit
-    render(locals: { event: @event, promoter: @promoter })
+    render(locals: { event: @event })
   end
 
   # POST /events or /events.json
@@ -27,7 +27,7 @@ class EventsController < ApplicationController
     if @event.save
       handle_success("Event was successfully created.")
     else
-      handle_failure(:new, { event: @event, promoter: @promoter })
+      handle_failure(:new, { event: @event })
     end
   end
 
@@ -79,8 +79,8 @@ class EventsController < ApplicationController
           flash.now[:notice] = message
           streams = [
             turbo_stream.prepend("flash-container", partial: "shared/flash"),
-            turbo_stream.update("events_table", partial: "events/partials/table", locals: { events: @events })
-            # turbo_stream.after("modal", view_context.turbo_stream_action_tag("close_modal"))
+            turbo_stream.update("events_table", partial: "events/partials/table", locals: { events: @events }),
+            turbo_stream.after("modal", view_context.turbo_stream_action_tag("close_modal"))
           ]
           render turbo_stream: streams
         end
