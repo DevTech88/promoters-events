@@ -3,4 +3,5 @@
     %h1.text-2xl.font-bold.text-gray-800 List of Promoters
     = link_to "New Promoter", new_promoter_path, class: "bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition"
 
-  = render('promoters/partials/table')
+  %turbo-frame#promoters_table
+    = render('promoters/partials/table')

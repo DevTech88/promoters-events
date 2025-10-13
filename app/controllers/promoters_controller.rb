@@ -1,9 +1,9 @@
 class PromotersController < ApplicationController
+  before_action :set_promoters, only: %i[ index create update destroy ]
   before_action :set_promoter, only: %i[ show edit update destroy ]
 
   # GET /promoters or /promoters.json
   def index
-    @promoters = Promoter.all.order(created_at: :desc)
   end
 
   # GET /promoters/1 or /promoters/1.json
@@ -33,14 +33,10 @@ class PromotersController < ApplicationController
 
   # PATCH/PUT /promoters/1 or /promoters/1.json
   def update
-    respond_to do |format|
-      if @promoter.update(promoter_params)
-        format.html { redirect_to @promoter, notice: "Promoter was successfully updated.", status: :see_other }
-        format.json { render :show, status: :ok, location: @promoter }
-      else
-        format.html { render :edit, status: :unprocessable_entity }
-        format.json { render json: @promoter.errors, status: :unprocessable_entity }
-      end
+    if @promoter.update(promoter_params)
+      redirect_to @promoter, notice: "Promoter was successfully updated.", status: :see_other
+    else
+      render :edit, status: :unprocessable_entity
     end
   end
 
@@ -51,6 +47,7 @@ class PromotersController < ApplicationController
     respond_to do |format|
       format.html { redirect_to promoters_path, notice: "Promoter was successfully destroyed.", status: :see_other }
       format.json { head :no_content }
+      format.turbo_stream { render turbo_stream: turbo_stream.replace("promoters_table", partial: "promoters/partials/table", locals: { promoters: @promoters }) }
     end
   end
 
@@ -58,6 +55,10 @@ class PromotersController < ApplicationController
     # Use callbacks to share common setup or constraints between actions.
     def set_promoter
       @promoter = Promoter.find(params.expect(:id))
+    end
+
+    def set_promoters
+      @promoters = Promoter.all.order(created_at: :desc)
     end
 
     # Only allow a list of trusted parameters through.
