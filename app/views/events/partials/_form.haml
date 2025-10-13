@@ -6,18 +6,26 @@
       .flex.flex-col
         = f.label :name, class: "text-sm font-medium text-gray-700"
         = f.text_field :name, class: "mt-1 p-2 border border-gray-300 rounded-md w-full"
+        - if event.errors[:name].any?
+          %p.text-sm.text-red-600.mt-1= event.errors.full_messages_for(:name).join(", ")
 
       .flex.flex-col
         = f.label :start_date, class: "text-sm font-medium text-gray-700"
         = f.date_field :start_date, class: "mt-1 p-2 border border-gray-300 rounded-md w-full"
+        - if event.errors[:start_date].any?
+          %p.text-sm.text-red-600.mt-1= event.errors.full_messages_for(:start_date).join(", ")
 
       .flex.flex-col
         = f.label :end_date, class: "text-sm font-medium text-gray-700"
         = f.date_field :end_date, class: "mt-1 p-2 border border-gray-300 rounded-md w-full"
+        - if event.errors[:end_date].any?
+          %p.text-sm.text-red-600.mt-1= event.errors.full_messages_for(:end_date).join(", ")
 
       .flex.flex-col
         = f.label :attendance_estimate, class: "text-sm font-medium text-gray-700"
         = f.number_field :attendance_estimate, class: "mt-1 p-2 border border-gray-300 rounded-md w-full"
+        - if event.errors[:attendance_estimate].any?
+          %p.text-sm.text-red-600.mt-1= event.errors.full_messages_for(:attendance_estimate).join(", ")
 
       = f.hidden_field :promoter_id, value: @promoter&.id
 
