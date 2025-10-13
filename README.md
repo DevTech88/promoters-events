@@ -1,24 +1,16 @@
-# README
+# 🎟️ Promoters & Events — Rails 8 App
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A modern web application built with **Ruby on Rails 8**, **Ruby3.4** **ESBuild**, **TailwindCSS**, and **PostgreSQL**, designed to manage **Promoters** and their associated **Events**.  
+This project demonstrates a clean, maintainable Rails 8 stack powered by **Hotwire (Turbo + Stimulus)** for real-time interactivity without heavy JavaScript frameworks.
 
-Things you may want to cover:
+---
 
-* Ruby version
+## 🧱 Tech Stack
 
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+| Layer        | Technology                                  |
+| ------------ | ------------------------------------------- |
+| **Backend**  | Ruby on Rails 8                             |
+| **Frontend** | ESBuild, TailwindCSS, Turbo, Stimulus, Haml |
+| **Database** | PostgreSQL                                  |
+| **Testing**  | RSpec & FactoryBot, Database Cleaner        |
+| **Job Queu** | Sidekiq                                     |
