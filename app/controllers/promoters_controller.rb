@@ -24,14 +24,10 @@ class PromotersController < ApplicationController
   def create
     @promoter = Promoter.new(promoter_params)
 
-    respond_to do |format|
-      if @promoter.save
-        format.html { redirect_to @promoter, notice: "Promoter was successfully created." }
-        format.json { render :show, status: :created, location: @promoter }
-      else
-        format.html { render :new, status: :unprocessable_entity }
-        format.json { render json: @promoter.errors, status: :unprocessable_entity }
-      end
+    if @promoter.save
+      redirect_to promoters_path, notice: "Promoter was successfully created."
+    else
+      render :new, status: :unprocessable_entity
     end
   end
 
