@@ -21,6 +21,7 @@ class EventsController < ApplicationController
     @event = Event.new(event_params)
     if @event.save
       @event.create_quote!
+      PricingJob.perform_async(@event.id)
       handle_success("Event was successfully created.")
     else
       handle_failure(:new, { event: @event })
@@ -29,6 +30,7 @@ class EventsController < ApplicationController
 
   def update
     if @event.update(event_params)
+      PricingJob.perform_async(@event.id)
       handle_success("Event was successfully updated.")
     else
       handle_failure(:edit, { event: @event })

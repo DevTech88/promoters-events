@@ -25,6 +25,9 @@ gem "haml-rails"
 # Sidekiq for background jobs [https://sidekiq.org]
 gem "sidekiq"
 
+# Use Redis adapter to run Action Cable in production [https://github.com/rails/rails/blob/main/guides/source/action_cable_overview.md#production]
+gem "redis"
+
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
 
