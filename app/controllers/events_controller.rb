@@ -1,27 +1,22 @@
 class EventsController < ApplicationController
   before_action :set_event, only: %i[ show edit update destroy ]
-  before_action :set_promoter, only: %i[ index new edit create ]
+  before_action :set_promoter, only: %i[ index new edit create update destroy ]
   before_action :set_events, only: %i[ index create update destroy ]
 
-  # GET /events or /events.json
   def index
   end
 
-  # GET /events/1 or /events/1.json
   def show
   end
 
-  # GET /events/new
   def new
     render(locals: { event: @promoter.events.new })
   end
 
-  # GET /events/1/edit
   def edit
     render(locals: { event: @event })
   end
 
-  # POST /events or /events.json
   def create
     @event = Event.new(event_params)
     if @event.save
@@ -31,33 +26,23 @@ class EventsController < ApplicationController
     end
   end
 
-  # PATCH/PUT /events/1 or /events/1.json
   def update
-    respond_to do |format|
-      if @event.update(event_params)
-        format.html { redirect_to @event, notice: "Event was successfully updated.", status: :see_other }
-        format.json { render :show, status: :ok, location: @event }
-      else
-        format.html { render :edit, status: :unprocessable_entity }
-        format.json { render json: @event.errors, status: :unprocessable_entity }
-      end
+    if @event.update(event_params)
+      handle_success("Event was successfully updated.")
+    else
+      handle_failure(:edit, { event: @event })
     end
   end
 
-  # DELETE /events/1 or /events/1.json
   def destroy
-    @event.destroy!
-
-    respond_to do |format|
-      format.html { redirect_to events_path, notice: "Event was successfully destroyed.", status: :see_other }
-      format.json { head :no_content }
-    end
+    @event.destroy
+    handle_success("Event was successfully deleted.")
   end
 
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_event
-      @event = Event.find(params.expect(:id))
+      @event = Event.find(params[:id])
     end
 
     def set_events
@@ -65,7 +50,7 @@ class EventsController < ApplicationController
     end
 
     def set_promoter
-      @promoter = Promoter.find(params.expect(:promoter_id))
+      @promoter = Promoter.find(params[:promoter_id])
     end
 
     # Only allow a list of trusted parameters through.

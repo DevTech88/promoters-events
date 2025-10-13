@@ -1,7 +1,7 @@
 = turbo_frame_tag "modal_content" do
   %h2.text-lg.font-semibold.text-gray-800.mb-4= "#{controller.action_name.titleize} Event"
 
-  = form_with(model: event, url: event.persisted? ? promoter_events_path(@promoter) : promoter_events_path, data: { turbo_frame: "events_table" }, class: "space-y-4") do |f|
+  = form_with(model: event, url: event.persisted? ? promoter_event_path(@promoter, event) : promoter_events_path, data: { turbo_frame: "events_table" }, class: "space-y-4") do |f|
     .space-y-4
       .flex.flex-col
         = f.label :name, class: "text-sm font-medium text-gray-700"
