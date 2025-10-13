@@ -3,7 +3,7 @@ class PromotersController < ApplicationController
 
   # GET /promoters or /promoters.json
   def index
-    @promoters = Promoter.all
+    @promoters = Promoter.all.order(created_at: :desc)
   end
 
   # GET /promoters/1 or /promoters/1.json
