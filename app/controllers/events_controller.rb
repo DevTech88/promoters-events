@@ -29,6 +29,11 @@ class EventsController < ApplicationController
         @event.create_quote!
         format.html { redirect_to promoter_events_path(@promoter), notice: "Event was successfully created." }
         format.json { render :show, status: :created, location: @event }
+        format.turbo_stream do
+          render turbo_stream: [
+            turbo_stream.append("events", partial: "events/event", locals: { event: @event })
+          ]
+        end
       else
         format.html { render :new, status: :unprocessable_entity }
         format.json { render json: @event.errors, status: :unprocessable_entity }

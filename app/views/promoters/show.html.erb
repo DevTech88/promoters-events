@@ -3,6 +3,7 @@
 <%= render @promoter %>
 <hr>
 <p> List of Events for this promoter: </p>
+<%= link_to "Add new event", new_promoter_event_path(@promoter), data: { turbo_frame: "events" } %>
 <%= render('promoters/partials/events_table', events: events) %>
 
 <div>
