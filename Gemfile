@@ -19,6 +19,10 @@ gem "cssbundling-rails"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
 
+# Haml-rails for HTML templating [https://github.com/haml/haml-rails]
+gem "haml-rails"
+gem "html2haml", "~> 2.2", require: false
+
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
 
