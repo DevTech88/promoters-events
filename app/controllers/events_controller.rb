@@ -20,6 +20,7 @@ class EventsController < ApplicationController
   def create
     @event = Event.new(event_params)
     if @event.save
+      @event.create_quote!
       handle_success("Event was successfully created.")
     else
       handle_failure(:new, { event: @event })
