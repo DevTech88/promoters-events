@@ -8,6 +8,7 @@ class Event < ApplicationRecord
   has_one :quote, dependent: :destroy
 
   validates :start_date, :end_date, :name, :attendance_estimate, presence: true
+  validates :attendance_estimate, numericality: { only_integer: true, greater_than: 0 }
 
   before_create :generate_token
 
