@@ -1,4 +1,4 @@
-%turbo-frame{id: "quote_#{event.id}"}
+%turbo-frame{id: "quote_#{quote.id}"}
   - if quote.price.present?
     %span.font-semibold.text-green-700="$#{'%.2f' % quote.price}"
   - else

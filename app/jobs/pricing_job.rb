@@ -22,9 +22,9 @@ class PricingJob
   def broadcast_quote_update(quote)
     Turbo::StreamsChannel.broadcast_replace_to(
       quote.event.promoter,
-      target: "quote_#{quote.event.id}",
+      target: "quote_#{quote.id}",
       partial: "quotes/partials/price",
-      locals: { quote: quote, event: quote.event }
+      locals: { quote: quote }
     )
   end
 end
