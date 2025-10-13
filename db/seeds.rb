@@ -1,9 +1,22 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+# frozen_string_literal: true
+
+# Create default Promoters
+promoter = Promoter.find_or_create_by!(email: "promoter1@example.com") do |promoter|
+  promoter.first_name = "Alice"
+  promoter.last_name = "Smith"
+end
+
+# Create default event for the first promoter if none exist
+if promoter.events.empty?
+  promoter.events.create!(
+    name: "Sample Event 1",
+    start_date: Date.today + 10,
+    end_date: Date.today + 12,
+    attendance_estimate: 1500
+  )
+
+  # Create a quote for the event
+  event = promoter.events.last
+  event.create_quote!(price: PricingService.new(event).calculate)
+end
+puts "Seeded default promoter, event, quote."
