@@ -2,25 +2,20 @@ class PromotersController < ApplicationController
   before_action :set_promoters, only: %i[ index create update destroy ]
   before_action :set_promoter, only: %i[ show edit update destroy ]
 
-  # GET /promoters or /promoters.json
   def index
   end
 
-  # GET /promoters/1 or /promoters/1.json
   def show
     render :show, locals: { events: @promoter.events.includes(:quote) }
   end
 
-  # GET /promoters/new
   def new
     @promoter = Promoter.new
   end
 
-  # GET /promoters/1/edit
   def edit
   end
 
-  # POST /promoters or /promoters.json
   def create
     @promoter = Promoter.new(promoter_params)
 
@@ -31,7 +26,6 @@ class PromotersController < ApplicationController
     end
   end
 
-  # PATCH/PUT /promoters/1 or /promoters/1.json
   def update
     if @promoter.update(promoter_params)
       redirect_to promoters_path, notice: "Promoter was successfully updated.", status: :see_other
@@ -63,7 +57,7 @@ class PromotersController < ApplicationController
 
   # Only allow a list of trusted parameters through.
   def promoter_params
-    params.expect(promoter: [ :first_name, :last_name, :email ])
+    params.require(:promoter).permit(:first_name, :last_name, :email)
   end
 
   def handle_success(message)
