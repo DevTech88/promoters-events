@@ -13,7 +13,7 @@ Rails.application.routes.draw do
   root "promoters#index"
 
   resources :promoters do
-    resources :events, only: %i[index new create edit update destroy]
+    resources :events, only: %i[new create edit update destroy]
   end
 
   require "sidekiq/web"

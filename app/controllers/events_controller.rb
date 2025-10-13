@@ -1,13 +1,7 @@
 class EventsController < ApplicationController
-  before_action :set_event, only: %i[ show edit update destroy ]
-  before_action :set_promoter, only: %i[ index new edit create update destroy ]
-  before_action :set_events, only: %i[ index create update destroy ]
-
-  def index
-  end
-
-  def show
-  end
+  before_action :set_event, only: %i[ edit update destroy ]
+  before_action :set_promoter, only: %i[ new edit create update destroy ]
+  before_action :set_events, only: %i[ create update destroy ]
 
   def new
     render(locals: { event: @promoter.events.new })
