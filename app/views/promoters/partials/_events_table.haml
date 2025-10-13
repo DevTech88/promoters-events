@@ -1,0 +1,20 @@
+%div.overflow-x-auto.bg-white.shadow-md.rounded-2xl
+  %table.min-w-full.divide-y.divide-gray-200
+    %thead.bg-gray-50
+      %tr
+        %th.text-left.text-sm.font-semibold.text-gray-600.px-6.py-3 Name
+        %th.text-left.text-sm.font-semibold.text-gray-600.px-6.py-3 Start Date
+        %th.text-left.text-sm.font-semibold.text-gray-600.px-6.py-3 End Date
+        %th.text-left.text-sm.font-semibold.text-gray-600.px-6.py-3 Attendance Estimate
+        %th.text-right.text-sm.font-semibold.text-gray-600.px-6.py-3 Actions
+      %tbody.divide-y.divide-gray-100
+        - events.each do |event|
+          %tr.hover:bg-gray-50.transition
+            %td.px-6.py-3.text-gray-800.font-medium= event.name
+            %td.px-6.py-3.text-gray-600= event.start_date&.strftime("%b %d, %Y")
+            %td.px-6.py-3.text-gray-600= event.end_date&.strftime("%b %d, %Y")
+            %td.px-6.py-3.text-gray-600= event.attendance_estimate
+            %td.px-6.py-3.text-right
+              = link_to "Show", event_path(event), class: "text-blue-600 hover:underline mr-2"
+              = link_to "Edit", edit_event_path(event), class: "text-indigo-600 hover:underline mr-2"
+              = link_to "Delete", event_path(event), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "text-red-600 hover:underline"
