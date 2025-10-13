@@ -22,10 +22,13 @@
   %section
     .flex.items-center.justify-between.mb-4
       %h2.text-lg.font-semibold.text-gray-800 Events
-      = link_to "New Event", new_promoter_event_path(promoter_id: @promoter.id), class: "bg-green-600 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-green-700 transition"
+      = link_to "New Event", new_promoter_event_path(promoter_id: @promoter.id),
+        data: { turbo_frame: "modal" },
+        class: "bg-green-600 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-green-700 transition"
 
     - if events.any?
-      = render('promoters/partials/events_table', events: events)
+      %turbo-frame#events_table.block.bg-gray-50.rounded-lg.p-4.shadow-sm
+        = render('events/partials/table', events: events)
     - else
       .bg-white.shadow-md.rounded-2xl.p-6.text-center.text-gray-500
         %p No events found for this promoter yet.

@@ -1,0 +1,5 @@
+%turbo-frame#modal
+  %div.bg-white.rounded-xl.shadow-xl.max-w-lg.w-full.p-6.relative
+    %button.absolute.top-3.right-3.text-gray-400.hover:text-gray-600(data-action="click->modal#close")
+      %i.fa.fa-times
+    = render('events/partials/form', event: event)
