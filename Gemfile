@@ -62,7 +62,7 @@ group :development, :test do
   gem "rubocop-rails-omakase", require: false
 
   # Use RSpec for tests [https://rspec.info/]
-  gem "rspec-rails", "~> 6.0.0"
+  gem "rspec-rails"
   # Use FactoryBot for test fixtures [https://github.com/thoughtbot/factory_bot_rails]
   gem "factory_bot_rails"
   # Use Shoulda Matchers for concise model tests [https://github.com/shoulda/shoulda-matchers]
@@ -73,6 +73,7 @@ group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
   gem "html2haml", "~> 2.2", require: false
+  gem "bundler-audit", require: false
 end
 
 group :test do
