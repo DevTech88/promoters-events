@@ -9,3 +9,6 @@ application.register("modal", ModalController)
 
 import FlashController from "./flash_controller"
 application.register("flash", FlashController)
+
+import QuoteHighlightController from "./quote_highlight_controller"
+application.register("quote-highlight", QuoteHighlightController)

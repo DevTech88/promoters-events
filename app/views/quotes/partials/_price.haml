@@ -1,5 +1,5 @@
 %turbo-frame{id: "quote_#{quote.id}"}
   - if quote.price.present?
-    %span.font-semibold.text-green-700="$#{'%.2f' % quote.price}"
+    %span.quote-price.font-semibold.text-green-700.transition-all.duration-700(data-controller="quote-highlight")="$#{'%.2f' % quote.price}"
   - else
     %span.text-gray-400.italic Calculating...
