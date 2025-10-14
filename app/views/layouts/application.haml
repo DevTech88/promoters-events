@@ -14,7 +14,7 @@
     %link{:href => "/icon.svg", :rel => "icon", :type => "image/svg+xml"}/
     %link{:href => "/icon.png", :rel => "apple-touch-icon"}/
     = stylesheet_link_tag :app, "data-turbo-track": "reload"
-    = javascript_include_tag "application", "data-turbo-track": "reload", defer: true
+    = javascript_include_tag "application", "data-turbo-track": "reload", type: "module"
   %body.bg-gray-50.min-h-screen
     .container.mx-auto.px-4.py-4
       %div#flash-container{ data: { controller: 'flash' }}
