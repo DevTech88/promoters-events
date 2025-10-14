@@ -38,8 +38,8 @@ RSpec.describe PricingJob, type: :job do
     end
 
     it "handles unexpected errors gracefully" do
-      allow(Event).to receive(:find).and_raise(StandardError.new("boom"))
-      expect(Rails.logger).to receive(:error).with(/PricingJob encountered an error: boom/)
+      allow(Event).to receive(:find).and_raise(StandardError.new("unknown error"))
+      expect(Rails.logger).to receive(:error).with(/PricingJob encountered an error: unknown error/)
 
       described_class.new.perform(event.id)
     end
