@@ -8,7 +8,7 @@ class PricingJob
   def perform(event_id)
     event = Event.find(event_id)
     price = PricingService.new(event).calculate
-    event.quote.update!(price: price)
+    event.quote.update_column(:price, price)
     # Re-broadcast updated quote to promoters via Turbo Streams
     broadcast_quote_update(event.quote)
   rescue ActiveRecord::RecordNotFound => e
