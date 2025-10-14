@@ -9,9 +9,9 @@ class PricingService
 
   def calculate
     attendance_estimate = @event.attendance_estimate
-    price = attendance_estimate * 2.0 if attendance_estimate > 2000 # Rule 1: High Attendance Surcharge
+    price = attendance_estimate * Quote::ESTIMATE_MULTIPLIER if attendance_estimate > Quote::ATTENDANCE_THRESHOLD # Rule 1: High Attendance Surcharge
     price ||= Quote.base_price(attendance_estimate)
-    price += 150 if duration_in_days > 3 # Rule 2: Duration Fee
+    price += Quote::DURATION_FEE if duration_in_days > 3 # Rule 2: Duration Fee
     price
   end
 

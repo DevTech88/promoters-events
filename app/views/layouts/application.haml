@@ -6,6 +6,7 @@
     %meta{:content => "width=device-width,initial-scale=1", :name => "viewport"}/
     %meta{:content => "yes", :name => "apple-mobile-web-app-capable"}/
     %meta{:content => "yes", :name => "mobile-web-app-capable"}/
+    = action_cable_meta_tag
     = csrf_meta_tags
     = csp_meta_tag
     = yield :head
@@ -14,7 +15,6 @@
     %link{:href => "/icon.png", :rel => "apple-touch-icon"}/
     = stylesheet_link_tag :app, "data-turbo-track": "reload"
     = javascript_include_tag "application", "data-turbo-track": "reload", type: "module"
-    = action_cable_meta_tag
   %body.bg-gray-50.min-h-screen
     .container.mx-auto.px-4.py-4
       %div#flash-container{ data: { controller: 'flash' }}
